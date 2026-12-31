@@ -10,9 +10,35 @@
 <body>
 <header><a href="../index.html">All app policies</a></header>
 <main>
-<h1>LatchLark privacy policy draft</h1>
-<p class="meta">Design-stage draft for Android</p>
-<p>This draft describes the proposed Android app. Confirm these practices against the shipping build before publishing this policy.</p><h2>Vault data</h2><p>The proposed design keeps login names, passwords, site addresses, notes, groups, and vault settings in an encrypted local vault. It calls for offline use without an account, ads, analytics, or remote crash reporting. Optional biometric unlock is planned through Android.</p><h2>Sharing and backup</h2><p>The proposed app would copy a value only when requested and allow encrypted backups to user-selected storage. Optional Android Autofill would provide selected fields to an explicitly approved app. Storage destinations and receiving apps handle the data they receive.</p><h2>Retention and deletion</h2><p>The design allows users to delete entries from their active vault. Clearing app storage or uninstalling would remove the local vault. Exported backups would need to be deleted separately. The design provides no developer passphrase reset. Confirm deletion behavior and add a verified privacy contact before release.</p>
+  <h1>LatchLark privacy policy draft</h1>
+  <p class="meta">Free Flutter preview for Android · 31 December 2026</p>
+
+  <h2>What the preview handles</h2>
+  <p>The offline Android release candidate stores its vault separately from the debug app. It excludes Internet access and the demo Autofill service. There are no connected Google Drive, OneDrive, Dropbox or iCloud accounts. You control the destination of manual encrypted copies.</p>
+  <p>The preview generates passwords on your device. A standalone generator value is held temporarily in app memory, masked until you choose to show it, and cleared after two minutes or sooner if you leave the app, generate another value or change generator settings. A revealed password is hidden again after 15 seconds. The Android debug build and internal candidate also store synthetic logins, secure notes, payment cards, bank accounts, identities, Wi-Fi details, folders, custom fields, email accounts, software licenses and document metadata in an encrypted local database. The preview does not import document files. Custom text values are visible when editing unless you choose Hidden text or Password. Password health checks run on this device. Use only fictitious data. Optional item checks verify your master passphrase on the device. List details such as titles and usernames remain visible while the vault is unlocked. Recovery requires an encrypted backup and its original passphrase.</p>
+  <p>The preview requires no account and includes no advertising, analytics or remote crash reporting. LatchLark contains no service that receives generated passwords.</p>
+
+  <h2>Vault access and passphrase changes</h2>
+  <p>The Android preview locks when it loses focus. You can shorten the inactivity timer from two minutes to 30 seconds for the current session. Unsaved edits are discarded when the vault locks.</p>
+  <p>Changing your master passphrase requires the current phrase. The app creates a temporary encrypted copy in private device storage and checks it with the new phrase before replacing the original. An interruption can leave an encrypted copy on the device. The change does not update earlier copies or provide a way to recover a forgotten phrase.</p>
+  <h2>Optional Android save prompt test</h2>
+  <p>The preview can simulate a save or update using fixed sample accounts. Selecting the optional LatchLark demo Autofill provider changes how Android routes requests across the device. The service accepts only the built-in test form and does not read credential values from other apps. LatchLark requires a fresh unlock and your confirmation before saving a sample login. Restore your previous provider after testing.</p>
+  <h2>Optional CSV import</h2>
+  <p>In the Android preview and internal release candidate, you can select a local Chrome or Bitwarden CSV file containing synthetic test logins. CSV files contain readable passwords. LatchLark locks the vault for file selection and asks you to unlock before previewing the file. The app processes records in memory and writes supported new logins to the encrypted vault only after confirmation. The app does not upload the file or delete your original export. The file provider may retain copies. Remove the export when you finish testing.</p>
+  <h2>Optional biometric unlock</h2>
+  <p>On eligible Android devices, you can enable biometric unlock. Android checks your biometric and the app does not receive your fingerprint or face template. LatchLark stores an encrypted copy of your master passphrase in private device storage, protected with an Android Keystore key. Any qualifying biometric enrolled on that device may unlock the vault. The shortcut is excluded from vault exports. Turn it off in Settings to remove it.</p>
+  <h2>Clipboard</h2>
+  <p>Choosing Copy places the requested value on the Android clipboard. LatchLark marks it sensitive and attempts to clear it after 30 seconds if it is still the current clip. Android may restrict clearing in the background. A receiving app can retain information you paste.</p>
+
+  <h2>On-device vault</h2>
+  <p>The local vault stores login names, passwords, site addresses, notes and related settings as encrypted data in private storage on your Android device. The master passphrase remains required for recovery and protected items. An unlocked session uses decrypted values temporarily to display the entries you request. The developer has no account-based access to the vault or passphrase reset.</p>
+  <p>The current preview has no cloud sync or subscriptions. You can save an encrypted snapshot through the Android document picker and restore it on an empty installation. The file provider may retain copies. Keep the original passphrase for each backup. Clearing Android app storage or uninstalling the app can remove the local vault. Without a separate recovery feature, loss of the device or master passphrase can make its contents unrecoverable.</p>
+  <h2>Future plans under review</h2>
+  <p>In a future version, you could opt in to send encrypted changes directly to your own storage provider. The provider could see metadata such as file sizes and transfer times. The developer would not host vaults or receive your passphrase or cloud credentials.</p>
+  <p>A separate licensing service could process purchase, subscription and device registration information. Offline access would remain available without a subscription. We will review and update this policy before enabling these features.</p>
+
+  <h2>Privacy page and support</h2>
+  <p>This privacy page is separate from the Android app. Its host may process connection data needed to serve the page. Hosting practices, retention and the privacy contact will be confirmed before publication. Please keep passwords, passphrases, vault files and screenshots containing secrets out of support messages.</p>
 </main>
 </body>
 </html>
