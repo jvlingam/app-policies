@@ -7,12 +7,12 @@ Open index.html to preview the static site. Keep the directory structure intact 
 | Score | score/privacy-policy.html | Based on the Android 1.0.0 release policy |
 | MyBudget | mybudget/privacy-policy.html | Based on the Android 1.1.0 policy |
 | Little Joy Hampers | little-joy-hampers/privacy-policy.html | Draft based on the mobile-first storefront and staff sales workflow |
-| LatchLark | latchlark/privacy-policy.html | Flutter Android preview and planned local-only vault draft |
+| LatchLark | latchlark/privacy-policy.html | Android RC5 (build 25) draft covering local vaults, Autofill and optional Google Drive sync, recovery rehearsal and archiving |
 | Inaivazhi | matrimony/privacy-policy.html | Placeholder pending verified app behavior |
 
 The Flutter SDK and Supporting_Files directory are development resources. The matrimony route uses the requested example path for Inaivazhi.
 
-The Score terms and the Little Joy Hampers, LatchLark and Inaivazhi draft pages are marked noindex. Publish only approved pages. Before publishing Little Joy Hampers, verify the business identity and privacy contact, service providers, retention and deletion practices, and order terms. For LatchLark, verify the Android shipping features, data handling, deletion and privacy contact. For Inaivazhi, confirm the mapping to the matrimony product, review the implemented data flows, and verify the real account deletion flow, retention exceptions, and contact before replacing the placeholders.
+The Score terms and the Little Joy Hampers, LatchLark and Inaivazhi draft pages are marked noindex. Publish only approved pages. Before publishing Little Joy Hampers, verify the business identity and privacy contact, service providers, retention and deletion practices, and order terms. For LatchLark, confirm publisher identity, a monitored privacy contact, hosting practices, final Android behavior, Google API data use and Play Data safety responses before approving publication. For Inaivazhi, confirm the mapping to the matrimony product, review the implemented data flows, and verify the real account deletion flow, retention exceptions, and contact before replacing the placeholders.
 
 For Google Play, use the public HTTPS URL of the individual privacy policy and check that it matches the release and Data safety answers. If an app supports creating an account, verify Google Play's account deletion requirements and use a working public deletion page.
 
