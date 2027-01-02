@@ -11,7 +11,7 @@
 <header><a href="../index.html">All app policies</a></header>
 <main>
   <h1>LatchLark privacy policy draft</h1>
-  <p class="meta">Android 1.0.0-rc.5 · Build 25 · com.latchlark.app · 1 January 2027</p>
+  <p class="meta">Android 1.0.0-rc.13 · Build 33 · com.latchlark.app · 2 January 2027</p>
 
   <p>This draft covers the Android release candidate. Use sample data during testing. You can keep vaults on your phone without signing in. If you choose Google Drive, LatchLark stores encrypted versions in your account and uses visible file and folder names.</p>
   <p><a href="#drive">Drive and recovery</a> · <a href="#retention">Retention and deletion</a> · <a href="#support">Support</a></p>
@@ -40,6 +40,9 @@
   <h2 id="drive">Opening an existing vault</h2>
   <p>If you select Open from Google Drive, LatchLark requests information about accessible backup files, including file and folder identifiers, names, creation times, sharing status and links between versions. The app uses these details to show current vaults and older versions separately. It downloads the encrypted file you select and checks it locally with your passphrase. Confirming the restore enables future automatic copies to the selected account. Choosing a file through Android Files instead leaves automatic copies off.</p>
   <h2>Testing a backup</h2>
+  <p>Forgotten passphrase removal uses Android screen-lock confirmation. Android returns a result to LatchLark. The app does not receive your device PIN, pattern or password. This action removes only the selected device copy. It cannot reveal the vault contents or authorize Drive deletion.</p>
+  <p>Manage vaults lets you remove the current local vault, including its history, recycle bin, biometric access and local connection details. Removing a linked vault from this device leaves Drive files and remote registration records intact. If you separately authorize permanent Drive deletion, LatchLark requests deletion of the linked versions and device records without using Trash. Other devices, separate backups and folders remain. A connection failure may leave only some remote files deleted.</p>
+  <p>Free plan limits use the local vault catalog, existing Drive registration records and the vault’s history settings. There is no payment processing or separate license server in this build.</p>
   <p>Backup status uses private, per-vault records on this device. These include the last verified Drive transfer and upload times, the last successful file check after saving and whether the vault may have changed since that save. Checking a file through Android Files does not confirm that a cloud provider finished uploading it.</p>
   <p>Verifying a backup file locks the current vault. Android Files lets you select an encrypted file on your device or in Drive. LatchLark opens a temporary private copy using the backup passphrase, checks its contents locally and compares the encrypted bytes with the working vault. It shows the active record count and whether the files match. The test does not install the backup. LatchLark removes its temporary copy after the check and stores the last exact match time in private preferences for that vault. Normal background uploads may still run when you lock.</p>
   <h2>Device registration and sync history</h2>
@@ -54,7 +57,7 @@
   <p>When you enable automatic copies, locking after edits queues an encrypted vault file in private storage. Android schedules transfers with connectivity and can retry while the app is closed. LatchLark stores a Google Drive user identifier, file identifiers, file names, checksums and queue status on the device. Google Play services supplies temporary authorization for the selected account. The background upload does not require your master passphrase.</p>
   <p>Direct Drive setup and folder organization use the vault name in visible folder and file names. Choose a name without sensitive information. Each version has a separate encrypted file. Organizing a linked vault can move its older files and device records. Archive retains older versions without deleting them. Copies may contain older or deleted entries. Turning off automatic copies discards pending uploads. Transfers already in progress may finish. Manage existing files and access permissions in your Google account. LatchLark does not automatically merge edits from other devices.</p>
   <h2>Organizing a Drive vault</h2>
-  <p>After you sync and confirm the vault name and your master passphrase, Organize Drive vault can rename and move linked files into a vault folder under My Drive → LatchLark. The active file uses the .llvault extension. Earlier versions use .llbackup. Devices holds registration and revocation records. A folder name, file size, date or visible identifier may reveal information about your use of the app. Avoid sensitive names.</p>
+  <p>After you sync and confirm the vault name and your master passphrase, Drive folder settings can rename and move linked files into a vault folder under My Drive → LatchLark. The active file uses the .llvault extension. Earlier versions use .llbackup. Devices holds registration and revocation records. A folder name, file size, date or visible identifier may reveal information about your use of the app. Avoid sensitive names.</p>
   <p>The Backups folder keeps ten recent versions by default. You can select five, ten, twenty or fifty. Older versions move to Archive. This changes where files appear and does not reclaim Drive storage. A separate manual export stays where you saved it.</p>
   <h2>Optional direct Google Drive migration</h2>
   <p>If you choose a direct Google Drive transfer, LatchLark uses Google Play services to request permission for files it creates or that you explicitly share with it. It retrieves the destination email address for confirmation. After you confirm and verify your master passphrase locally, the app sends a complete encrypted copy directly to your Drive and downloads it to check recovery. The developer does not receive vault files or Google access tokens.</p>
@@ -70,7 +73,7 @@
   <h2>On-device vault</h2>
   <p>The local vault stores login names, passwords, site addresses, notes and related settings as encrypted data in private storage on your Android device. The master passphrase remains required for recovery and protected items. An unlocked session uses decrypted values temporarily to display the entries you request. The developer has no account-based access to the vault or passphrase reset.</p>
 <h2 id="retention">Retention and deletion</h2>
-  <p>While linked, LatchLark can upload changes after locking. To check incoming changes, choose Sync with Google Drive. There is no subscription or separate LatchLark account. Removing the app or clearing its storage can permanently remove all local vaults, including archived vaults and pending uploads.</p>
+  <p>Linked vaults upload changes after locking. Optional Auto-sync also queues encrypted uploads after saves and periodically checks Drive for new versions in the background. The app stores sync status locally. Unlocking with your master passphrase can download and apply a newer version, including deletions. Background checks do not store or use your passphrase. Review conflicting versions through Sync with Google Drive. Turning off Auto-sync leaves uploads on lock enabled. There is no subscription or separate LatchLark account. Removing the app or clearing its storage can permanently remove all local vaults, including archived vaults and pending uploads.</p>
   <ul>
     <li><strong>Before removing local data</strong>, verify that you can open a separate encrypted backup with its original passphrase. Support cannot reset it.</li>
     <li><strong>To stop future uploads</strong>, switch each linked vault to device-only storage. Review third-party access in your Google account. Revoking access and removing files are separate actions.</li>
@@ -83,7 +86,7 @@
   <p>A separate licensing service could process purchase, subscription and device registration information. Offline access would remain available without a subscription. We will review and update this policy before enabling these features.</p>
 
   <h2 id="support">Privacy page and support</h2>
-  <p>This privacy page is separate from the Android app. Its host may process connection data needed to serve the page. Hosting practices, retention and the privacy contact will be confirmed before publication. Please keep passwords, passphrases, vault files and screenshots containing secrets out of support messages.</p>
+  <p>This privacy page is separate from the Android app. Its host may process connection data needed to serve the page. For privacy or support questions, contact <a href="mailto:jvlingam@gmail.com">jvlingam@gmail.com</a>. See the <a href="terms-and-conditions.html">terms and conditions</a>. Please keep passwords, passphrases, vault files and screenshots containing secrets out of support messages.</p>
 </main>
 </body>
 </html>
