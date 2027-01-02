@@ -7,7 +7,7 @@ Open index.html to preview the static site. Keep the directory structure intact 
 | Score | score/privacy-policy.html | Based on the Android 1.0.0 release policy |
 | MyBudget | mybudget/privacy-policy.html | Based on the Android 1.1.0 policy |
 | Little Joy Hampers | little-joy-hampers/privacy-policy.html | Draft based on the mobile-first storefront and staff sales workflow |
-| LatchLark | latchlark/privacy-policy.html and latchlark/terms-and-conditions.html | Android RC13 (build 33) draft covering local vaults, Autofill and optional Google Drive sync, recovery rehearsal and archiving |
+| LatchLark | latchlark/privacy-policy.html and latchlark/terms-and-conditions.html | Android 1.0.0 (build 39) draft covering local vaults, Autofill and optional Google Drive sync, recovery rehearsal and archiving |
 | Inaivazhi | matrimony/privacy-policy.html | Placeholder pending verified app behavior |
 
 The Flutter SDK and Supporting_Files directory are development resources. The matrimony route uses the requested example path for Inaivazhi.

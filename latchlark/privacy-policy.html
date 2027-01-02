@@ -4,33 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>LatchLark privacy policy draft</title>
+  <title>LatchLark privacy policy</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header><a href="../index.html">All app policies</a></header>
 <main>
-  <h1>LatchLark privacy policy draft</h1>
-  <p class="meta">Android 1.0.0-rc.13 · Build 33 · com.latchlark.app · 2 January 2027</p>
+  <h1>LatchLark privacy policy</h1>
+  <p class="meta">Android 1.0.0 · Build 39 · com.latchlark.app · 2 January 2027</p>
 
-  <p>This draft covers the Android release candidate. Use sample data during testing. You can keep vaults on your phone without signing in. If you choose Google Drive, LatchLark stores encrypted versions in your account and uses visible file and folder names.</p>
+  <p>LatchLark stores encrypted vaults on your Android device. You can use the app offline without a LatchLark account. If you choose Google Drive, LatchLark stores encrypted versions in your account and uses visible file and folder names.</p>
   <p><a href="#drive">Drive and recovery</a> · <a href="#retention">Retention and deletion</a> · <a href="#support">Support</a></p>
   <h2>Optional Android Autofill</h2>
   <p>The Security screen checks whether Android has enabled LatchLark Autofill. During review, LatchLark displays the requesting package and, when available, its app label. Choosing LatchLark as your Android Autofill provider lets Android send form information to the app across your device. LatchLark checks the requesting app package, signing certificate and field types locally. It can check installed launcher apps to identify the recipient. Unsupported forms, web forms and protected entries are excluded from filling.</p>
   <p>After an Android save request, the submitted username and password can be held temporarily in memory for review. You must unlock the selected vault and approve saving or updating the login. The encrypted vault stores the recipient package and a fingerprint of its signing certificate. Encrypted backups include these links. When you approve filling a linked account, Android sends the selected credentials to the requesting app. Change your provider in Android Settings to stop Autofill requests.</p>
   <h2>What LatchLark handles</h2>
-  <p>The Android release candidate stores its vault separately from the debug app. It uses Internet access for optional Google Drive setup, backup, recovery, device management and sync and excludes the demo Autofill service. You choose where to save encrypted copies. LatchLark does not connect to OneDrive, Dropbox or iCloud.</p>
-  <p>LatchLark generates passwords and passphrases on your device. The word list is bundled with the app. Generation does not contact the word list publisher. Using a generated value in an entry bypasses the clipboard. Saving it adds it to the vault and any future encrypted copies. A standalone generator value is held temporarily in app memory, masked until you choose to show it, and cleared after two minutes or sooner if you leave the app, generate another value or change generator settings. A revealed value is hidden again after 15 seconds. The Android debug build and internal candidate also store synthetic logins, secure notes, payment cards, bank accounts, identities, Wi-Fi details, folders, custom fields, email accounts, software licenses and document metadata in an encrypted local database. The preview does not import document files. Custom text values are visible when editing unless you choose Hidden text or Password. Password health checks run on this device. Use only fictitious data. Optional item checks verify your master passphrase on the device. List details such as titles and usernames remain visible while the vault is unlocked. Recovery requires an encrypted backup and its original passphrase.</p>
-  <p>Offline use requires no account. Direct Drive access requires a Google account. The release candidate includes no advertising, analytics or remote crash reporting. LatchLark contains no service that receives generated passwords.</p>
+  <p>LatchLark uses internet access for optional Google Drive setup, backup, recovery, device management and sync. You choose whether to connect each vault to Drive.</p>
+  <p>LatchLark generates passwords and passphrases on your device. The word list is bundled with the app. Generation does not contact the word list publisher. Using a generated value in an entry bypasses the clipboard. Saving it adds it to the vault and any future encrypted copies. A standalone generator value is held temporarily in app memory, masked until you choose to show it, and cleared after two minutes or sooner if you leave the app, generate another value or change generator settings. A revealed value is hidden again after 15 seconds.</p>
+  <p>You can store logins, secure notes, payment cards, bank accounts, identities, Wi-Fi details, folders, custom fields, email accounts, software licenses and document metadata in an encrypted local database. Document entries store details about documents, without importing the files themselves. Custom text values are visible when editing unless you choose Hidden text or Password. Password health checks run on this device. Optional item checks verify your master passphrase on the device. List details such as titles and usernames remain visible while the vault is unlocked. Recovery requires an encrypted backup and its original passphrase.</p>
+  <p>Connecting directly to Drive requires a Google account. LatchLark includes no advertising, analytics or remote crash reporting. LatchLark contains no service that receives generated passwords.</p>
 
   <h2>Vault access and passphrase changes</h2>
   <p>The Android app locks when it loses focus. You can shorten the inactivity timer from two minutes to 30 seconds for the current session. Unsaved edits are discarded when the vault locks.</p>
   <p>Changing your master passphrase requires the current phrase. The app creates a temporary encrypted copy in private device storage and checks it with the new phrase before replacing the original. An interruption can leave an encrypted copy on the device. The change does not update earlier copies or provide a way to recover a forgotten phrase.</p>
-<h2>Separate debug application</h2>
-  <p>The debug application uses a sample sign-in form and a demonstration Autofill provider. The release candidate uses the native Android Autofill flow described above. Each installation has separate storage.</p>
+
+
 
   <h2>Optional CSV import</h2>
-  <p>You can select a local Chrome or Bitwarden CSV file containing synthetic test logins. CSV files contain readable passwords. LatchLark locks the vault for file selection and asks you to unlock before previewing the file. The app processes records in memory and writes supported new logins to the encrypted vault only after confirmation. The app does not upload the file or delete your original export. The file provider may retain copies. Remove the export when you finish testing.</p>
+  <p>You can select a local Chrome or Bitwarden CSV file. CSV files contain readable passwords. LatchLark locks the vault for file selection and asks you to unlock before previewing the file. The app processes records in memory and writes supported new logins to the encrypted vault only after confirmation. The app does not upload the file or delete your original export. The file provider may retain copies. Once you verify the import, remove any readable copies you no longer need.</p>
   <h2>Recycle bin and password history</h2>
   <p>Deleted items remain in the encrypted vault for 30 days by default. You can choose 7, 30 or 90 days. The app checks for expired items when you unlock the vault or open the recycle bin. Permanent deletion removes the record and its saved password history from this vault.</p>
   <p>LatchLark can keep earlier passwords for login, email and Wi-Fi items in the encrypted vault. The default is five per item. You can choose 0, 5, 10 or 20. Selecting zero clears earlier passwords and stops recording them. Shorter limits remove excess records when applied. Master passphrases are excluded.</p>
@@ -39,10 +40,12 @@
   <p>LatchLark stores vault names, identifiers, archive status and the last selected vault in private app preferences on this device. Names and storage modes are visible while locked. Avoid sensitive names. Device-only labels stay local. When you create or organize a linked vault, its label can appear in Drive file and folder names. Applying a local rename to Drive requires a separate confirmation. Each vault has separate unlock and Drive settings. Switching locks the previous vault. Its pending uploads may continue in the background. Archiving retains the vault on this device.</p>
   <h2 id="drive">Opening an existing vault</h2>
   <p>If you select Open from Google Drive, LatchLark requests information about accessible backup files, including file and folder identifiers, names, creation times, sharing status and links between versions. The app uses these details to show current vaults and older versions separately. It downloads the encrypted file you select and checks it locally with your passphrase. Confirming the restore enables future automatic copies to the selected account. Choosing a file through Android Files instead leaves automatic copies off.</p>
-  <h2>Testing a backup</h2>
+  <h2>Removing a vault</h2>
   <p>Forgotten passphrase removal uses Android screen-lock confirmation. Android returns a result to LatchLark. The app does not receive your device PIN, pattern or password. This action removes only the selected device copy. It cannot reveal the vault contents or authorize Drive deletion.</p>
   <p>Manage vaults lets you remove the current local vault, including its history, recycle bin, biometric access and local connection details. Removing a linked vault from this device leaves Drive files and remote registration records intact. If you separately authorize permanent Drive deletion, LatchLark requests deletion of the linked versions and device records without using Trash. Other devices, separate backups and folders remain. A connection failure may leave only some remote files deleted.</p>
+  <h2>Free plan limits</h2>
   <p>Free plan limits use the local vault catalog, existing Drive registration records and the vault’s history settings. There is no payment processing or separate license server in this build.</p>
+  <h2>Backup status and verification</h2>
   <p>Backup status uses private, per-vault records on this device. These include the last verified Drive transfer and upload times, the last successful file check after saving and whether the vault may have changed since that save. Checking a file through Android Files does not confirm that a cloud provider finished uploading it.</p>
   <p>Verifying a backup file locks the current vault. Android Files lets you select an encrypted file on your device or in Drive. LatchLark opens a temporary private copy using the backup passphrase, checks its contents locally and compares the encrypted bytes with the working vault. It shows the active record count and whether the files match. The test does not install the backup. LatchLark removes its temporary copy after the check and stores the last exact match time in private preferences for that vault. Normal background uploads may still run when you lock.</p>
   <h2>Device registration and sync history</h2>
@@ -63,8 +66,8 @@
   <p>If you choose a direct Google Drive transfer, LatchLark uses Google Play services to request permission for files it creates or that you explicitly share with it. It retrieves the destination email address for confirmation. After you confirm and verify your master passphrase locally, the app sends a complete encrypted copy directly to your Drive and downloads it to check recovery. The developer does not receive vault files or Google access tokens.</p>
   <p>LatchLark uses an access token temporarily in memory and saves the last verified file identifier and filename in private app preferences. Google can process your account, file metadata and encrypted file under its policies. Existing files remain in Drive until you remove them. Manage third-party access in your Google account. Canceling an upload or uninstalling the app does not remove Drive files or necessarily revoke prior consent.</p>
   <h2>Manual Google Drive storage through Android Files</h2>
-  <p>In Vault storage, you can choose this device or Google Drive. Android Files lets you choose an account, folder and file. If you select Drive, the Drive app transfers your encrypted vault copy and processes file metadata such as name, size and timestamps under your account settings. The manual picker does not give LatchLark your Google password or a Google access token. It remembers the last verified destination type on the device.</p>
-  <p>Copies are manual. Drive may cache files before uploading. Check the upload separately. Removing LatchLark or choosing local storage does not remove earlier Drive files. Manage those copies and sharing permissions in Drive.</p>
+  <p>When you use Back up now, Android Files lets you choose an account, folder and file. If you select Drive, the Drive app transfers your encrypted vault copy and processes file metadata such as name, size and timestamps under your account settings. The manual picker does not give LatchLark your Google password or a Google access token. It remembers the last verified destination type on the device.</p>
+  <p>Files saved this way are independent snapshots. Drive may cache files before uploading. Check the upload separately. Removing LatchLark or choosing local storage does not remove earlier Drive files. Manage those copies and sharing permissions in Drive.</p>
   <h2>Optional biometric unlock</h2>
   <p>On eligible Android devices, you can enable biometric unlock. Android checks your biometric and the app does not receive your fingerprint or face template. LatchLark stores an encrypted copy of your master passphrase in private device storage, protected with an Android Keystore key. Any qualifying biometric enrolled on that device may unlock the vault. The shortcut is excluded from vault exports. Turn it off in Settings to remove it.</p>
   <h2>Clipboard</h2>
@@ -81,9 +84,6 @@
   </ul>
   <p>Google processes Drive information under its <a href="https://policies.google.com/privacy">privacy policy</a>. LatchLark uses Drive access for the storage, recovery, synchronization and device controls you select.</p>
 
-  <h2>Future plans under review</h2>
-  <p>Additional storage providers beyond Google Drive are under consideration. The provider could see metadata such as file sizes and transfer times. The developer would not host vaults or receive your passphrase or cloud credentials.</p>
-  <p>A separate licensing service could process purchase, subscription and device registration information. Offline access would remain available without a subscription. We will review and update this policy before enabling these features.</p>
 
   <h2 id="support">Privacy page and support</h2>
   <p>This privacy page is separate from the Android app. Its host may process connection data needed to serve the page. For privacy or support questions, contact <a href="mailto:jvlingam@gmail.com">jvlingam@gmail.com</a>. See the <a href="terms-and-conditions.html">terms and conditions</a>. Please keep passwords, passphrases, vault files and screenshots containing secrets out of support messages.</p>
